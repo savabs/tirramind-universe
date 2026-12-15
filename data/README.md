@@ -1,6 +1,6 @@
 # Data
 
-Built 2026-12-12T11:58:20+00:00 by tirramind 0.1.0. Derived from SEC public
+Built 2026-12-15T16:13:07+00:00 by tirramind 0.1.0. Derived from SEC public
 filings only (sec.gov: `company_tickers.json`, `company_tickers_exchange.json`,
 EDGAR full-text search). Licence: CC-BY-4.0, attribution "derived from SEC
 public filings". Nothing here is investment advice.
@@ -10,31 +10,31 @@ Wayback Machine (roughly monthly); daily resolution starts 2026-09-06.
 
 | file | rows | what |
 |---|---|---|
-| `tickers_latest.parquet` | 10338 | current (cik, ticker, name, exchange) |
-| `events.parquet` | 105620 | every change between consecutive snapshots |
-| `delistings.parquet` | 14851 | permanent removals (not re-listed, not from a suspect capture) with a cause and evidence accessions |
-| `filings.parquet` | 80181 | Form 25 / 15 and item-filtered 8-K filings, 2015→ |
+| `tickers_latest.parquet` | 10348 | current (cik, ticker, name, exchange) |
+| `events.parquet` | 105731 | every change between consecutive snapshots |
+| `delistings.parquet` | 14883 | permanent removals (not re-listed, not from a suspect capture) with a cause and evidence accessions |
+| `filings.parquet` | 80223 | Form 25 / 15 and item-filtered 8-K filings, 2015→ |
 
-## Events (307 snapshots, 2017-08-28 → 2026-12-09)
+## Events (308 snapshots, 2017-08-28 → 2026-12-15)
 | event | count |
 |---|---|
-| DELISTED_FROM_MAP | 44386 |
-| EXCHANGE_CHANGED | 64 |
-| LISTED | 48469 |
-| NAME_CHANGED | 9275 |
-| SYMBOL_CHANGED | 3426 |
+| DELISTED_FROM_MAP | 44424 |
+| EXCHANGE_CHANGED | 70 |
+| LISTED | 48517 |
+| NAME_CHANGED | 9292 |
+| SYMBOL_CHANGED | 3428 |
 
 ## What a "removal" is
-`events.parquet` has 44386 raw `DELISTED_FROM_MAP` rows. **50% of
+`events.parquet` has 44424 raw `DELISTED_FROM_MAP` rows. **50% of
 them re-appear later** (`relisted_at`) — the SEC file churns for housekeeping
 reasons. Steps that removed ≥1,500 tickers at once are partial or
 format-shifted captures and are flagged `suspect`: 2020-06-05, 2021-08-09.
-Of the removals that are neither re-listed nor suspect (14851),
+Of the removals that are neither re-listed nor suspect (14883),
 those whose CIK gained a *different* ticker within ±60 days **and** have no
 stronger filing evidence are two-step symbol changes or exchange transfers,
-not delistings (SYMBOL_CHANGED 1500, EXCHANGE_TRANSFER 248, SUCCESSION 200).
+not delistings (SYMBOL_CHANGED 1503, EXCHANGE_TRANSFER 250, SUCCESSION 200).
 They stay in `delistings.parquet` with that cause; the shares below are
-over the remaining 12903 true delistings. The raw rows stay in `events.parquet`; nothing is deleted.
+over the remaining 12930 true delistings. The raw rows stay in `events.parquet`; nothing is deleted.
 
 ## Delisting causes
 `UNKNOWN` means no qualifying filing was found on that CIK within
@@ -46,13 +46,13 @@ delisting; that share is inside `UNKNOWN`.
 |---|---|
 | BANKRUPTCY | 3.4% |
 | EXCHANGE_DELISTING | 25.9% |
-| MERGER_ACQUISITION | 19.8% |
+| MERGER_ACQUISITION | 19.9% |
 | VOLUNTARY_DELISTING | 0.6% |
 | DEREGISTRATION | 2.0% |
 | EXCHANGE_TRANSFER | 0.0% |
 | SYMBOL_CHANGED | 0.0% |
 | SUCCESSION | 0.0% |
-| UNKNOWN | 48.4% |
+| UNKNOWN | 48.3% |
 
 ### By exchange, removals since 2022
 | exchange | BANKRUPTCY | DEREGISTRATION | EXCHANGE_DELISTING | MERGER_ACQUISITION | UNKNOWN | VOLUNTARY_DELISTING | total | known |
@@ -60,9 +60,9 @@ delisting; that share is inside `UNKNOWN`.
 | (blank) | 62 | 28 | 117 | 29 | 1170 | 6 | 1412 | 17% |
 | CBOE | 0 | 0 | 19 | 0 | 12 | 0 | 31 | 61% |
 | NAS | 0 | 1 | 0 | 0 | 0 | 0 | 1 | 100% |
-| NYSE | 35 | 4 | 1054 | 562 | 121 | 12 | 1788 | 93% |
-| Nasdaq | 110 | 11 | 1456 | 1223 | 220 | 38 | 3058 | 93% |
-| OTC | 162 | 171 | 270 | 114 | 2774 | 16 | 3507 | 21% |
+| NYSE | 35 | 4 | 1056 | 566 | 121 | 12 | 1794 | 93% |
+| Nasdaq | 111 | 11 | 1468 | 1226 | 218 | 38 | 3072 | 93% |
+| OTC | 163 | 171 | 271 | 114 | 2779 | 16 | 3514 | 21% |
 | TXSE | 0 | 0 | 2 | 0 | 0 | 0 | 2 | 100% |
 
 Known blind spots: foreign private issuers file 6-K/20-F, not 8-K, so a
@@ -75,15 +75,15 @@ until a last-filing-date check is added.
 |---|---|
 | 15-12B | 2016 |
 | 15-12B/A | 32 |
-| 15-12G | 3912 |
+| 15-12G | 3919 |
 | 15-12G/A | 112 |
-| 15-15D | 2059 |
+| 15-15D | 2062 |
 | 15-15D/A | 34 |
-| 25 | 1268 |
-| 25-NSE | 10378 |
+| 25 | 1273 |
+| 25-NSE | 10390 |
 | 25-NSE/A | 147 |
 | 25/A | 15 |
-| 8-K | 57835 |
+| 8-K | 57850 |
 | 8-K/A | 2347 |
 | CORRESP | 6 |
 | EX-99.1 | 10 |
