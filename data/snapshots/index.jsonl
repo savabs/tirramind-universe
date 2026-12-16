@@ -813,3 +813,5 @@
 {"captured_at": "2026-12-12T11:57:40+00:00", "digest": "9db2595427246533", "error": null, "name": "nasdaq_dir", "path": "nasdaq_dir/2026-12-12_9db2595427246533.csv.gz", "rows": 13292, "source": "live", "status": "new"}
 {"captured_at": "2026-12-15T16:12:29+00:00", "digest": "ac1d33e926d2886b", "error": null, "name": "tickers", "path": "tickers/2026-12-15_ac1d33e926d2886b.csv.gz", "rows": 10348, "source": "live", "status": "new"}
 {"captured_at": "2026-12-15T16:12:30+00:00", "digest": "26a9b49b19f3c751", "error": null, "name": "nasdaq_dir", "path": "nasdaq_dir/2026-12-15_26a9b49b19f3c751.csv.gz", "rows": 13273, "source": "live", "status": "new"}
+{"captured_at": "2026-12-16T09:57:02+00:00", "digest": "ac1d33e926d2886b", "error": null, "name": "tickers", "path": null, "rows": 10348, "source": "live", "status": "unchanged"}
+{"captured_at": "2026-12-16T09:57:02+00:00", "digest": "8c3d635f57e07506", "error": null, "name": "nasdaq_dir", "path": "nasdaq_dir/2026-12-16_8c3d635f57e07506.csv.gz", "rows": 13287, "source": "live", "status": "new"}
