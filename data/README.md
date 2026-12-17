@@ -1,6 +1,6 @@
 # Data
 
-Built 2026-12-16T09:57:33+00:00 by tirramind 0.1.0. Derived from SEC public
+Built 2026-12-17T02:45:57+00:00 by tirramind 0.1.0. Derived from SEC public
 filings only (sec.gov: `company_tickers.json`, `company_tickers_exchange.json`,
 EDGAR full-text search). Licence: CC-BY-4.0, attribution "derived from SEC
 public filings". Nothing here is investment advice.
@@ -10,31 +10,31 @@ Wayback Machine (roughly monthly); daily resolution starts 2026-09-06.
 
 | file | rows | what |
 |---|---|---|
-| `tickers_latest.parquet` | 10348 | current (cik, ticker, name, exchange) |
-| `events.parquet` | 105731 | every change between consecutive snapshots |
-| `delistings.parquet` | 14883 | permanent removals (not re-listed, not from a suspect capture) with a cause and evidence accessions |
-| `filings.parquet` | 80242 | Form 25 / 15 and item-filtered 8-K filings, 2015→ |
+| `tickers_latest.parquet` | 10344 | current (cik, ticker, name, exchange) |
+| `events.parquet` | 105759 | every change between consecutive snapshots |
+| `delistings.parquet` | 14892 | permanent removals (not re-listed, not from a suspect capture) with a cause and evidence accessions |
+| `filings.parquet` | 80275 | Form 25 / 15 and item-filtered 8-K filings, 2015→ |
 
-## Events (308 snapshots, 2017-08-28 → 2026-12-15)
+## Events (309 snapshots, 2017-08-28 → 2026-12-17)
 | event | count |
 |---|---|
-| DELISTED_FROM_MAP | 44424 |
+| DELISTED_FROM_MAP | 44434 |
 | EXCHANGE_CHANGED | 70 |
-| LISTED | 48517 |
-| NAME_CHANGED | 9292 |
+| LISTED | 48523 |
+| NAME_CHANGED | 9304 |
 | SYMBOL_CHANGED | 3428 |
 
 ## What a "removal" is
-`events.parquet` has 44424 raw `DELISTED_FROM_MAP` rows. **50% of
+`events.parquet` has 44434 raw `DELISTED_FROM_MAP` rows. **50% of
 them re-appear later** (`relisted_at`) — the SEC file churns for housekeeping
 reasons. Steps that removed ≥1,500 tickers at once are partial or
 format-shifted captures and are flagged `suspect`: 2020-06-05, 2021-08-09.
-Of the removals that are neither re-listed nor suspect (14883),
+Of the removals that are neither re-listed nor suspect (14892),
 those whose CIK gained a *different* ticker within ±60 days **and** have no
 stronger filing evidence are two-step symbol changes or exchange transfers,
-not delistings (SYMBOL_CHANGED 1503, EXCHANGE_TRANSFER 250, SUCCESSION 200).
+not delistings (SYMBOL_CHANGED 1505, EXCHANGE_TRANSFER 250, SUCCESSION 200).
 They stay in `delistings.parquet` with that cause; the shares below are
-over the remaining 12930 true delistings. The raw rows stay in `events.parquet`; nothing is deleted.
+over the remaining 12937 true delistings. The raw rows stay in `events.parquet`; nothing is deleted.
 
 ## Delisting causes
 `UNKNOWN` means no qualifying filing was found on that CIK within
@@ -46,7 +46,7 @@ delisting; that share is inside `UNKNOWN`.
 |---|---|
 | BANKRUPTCY | 3.4% |
 | EXCHANGE_DELISTING | 25.9% |
-| MERGER_ACQUISITION | 19.9% |
+| MERGER_ACQUISITION | 19.8% |
 | VOLUNTARY_DELISTING | 0.6% |
 | DEREGISTRATION | 2.0% |
 | EXCHANGE_TRANSFER | 0.0% |
@@ -57,12 +57,12 @@ delisting; that share is inside `UNKNOWN`.
 ### By exchange, removals since 2022
 | exchange | BANKRUPTCY | DEREGISTRATION | EXCHANGE_DELISTING | MERGER_ACQUISITION | UNKNOWN | VOLUNTARY_DELISTING | total | known |
 |---|---|---|---|---|---|---|---|---|
-| (blank) | 62 | 28 | 117 | 29 | 1170 | 6 | 1412 | 17% |
+| (blank) | 62 | 28 | 117 | 29 | 1173 | 6 | 1415 | 17% |
 | CBOE | 0 | 0 | 19 | 0 | 12 | 0 | 31 | 61% |
 | NAS | 0 | 1 | 0 | 0 | 0 | 0 | 1 | 100% |
-| NYSE | 35 | 4 | 1056 | 566 | 121 | 12 | 1794 | 93% |
+| NYSE | 35 | 4 | 1058 | 566 | 121 | 12 | 1796 | 93% |
 | Nasdaq | 111 | 11 | 1468 | 1226 | 218 | 38 | 3072 | 93% |
-| OTC | 163 | 171 | 271 | 114 | 2779 | 16 | 3514 | 21% |
+| OTC | 163 | 171 | 272 | 113 | 2781 | 16 | 3516 | 21% |
 | TXSE | 0 | 0 | 2 | 0 | 0 | 0 | 2 | 100% |
 
 Known blind spots: foreign private issuers file 6-K/20-F, not 8-K, so a
@@ -77,14 +77,14 @@ until a last-filing-date check is added.
 | 15-12B/A | 32 |
 | 15-12G | 3921 |
 | 15-12G/A | 112 |
-| 15-15D | 2063 |
+| 15-15D | 2064 |
 | 15-15D/A | 34 |
-| 25 | 1273 |
-| 25-NSE | 10393 |
+| 25 | 1275 |
+| 25-NSE | 10399 |
 | 25-NSE/A | 147 |
 | 25/A | 15 |
-| 8-K | 57863 |
-| 8-K/A | 2347 |
+| 8-K | 57885 |
+| 8-K/A | 2349 |
 | CORRESP | 6 |
 | EX-99.1 | 10 |
 | EX-99.2 | 7 |
