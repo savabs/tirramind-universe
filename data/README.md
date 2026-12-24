@@ -1,6 +1,6 @@
 # Data
 
-Built 2026-12-23T02:53:02+00:00 by tirramind 0.1.0. Derived from SEC public
+Built 2026-12-24T02:55:15+00:00 by tirramind 0.1.0. Derived from SEC public
 filings only (sec.gov: `company_tickers.json`, `company_tickers_exchange.json`,
 EDGAR full-text search). Licence: CC-BY-4.0, attribution "derived from SEC
 public filings". Nothing here is investment advice.
@@ -10,31 +10,31 @@ Wayback Machine (roughly monthly); daily resolution starts 2026-09-06.
 
 | file | rows | what |
 |---|---|---|
-| `tickers_latest.parquet` | 10314 | current (cik, ticker, name, exchange) |
-| `events.parquet` | 105855 | every change between consecutive snapshots |
-| `delistings.parquet` | 14941 | permanent removals (not re-listed, not from a suspect capture) with a cause and evidence accessions |
-| `filings.parquet` | 80379 | Form 25 / 15 and item-filtered 8-K filings, 2015→ |
+| `tickers_latest.parquet` | 10317 | current (cik, ticker, name, exchange) |
+| `events.parquet` | 105878 | every change between consecutive snapshots |
+| `delistings.parquet` | 14944 | permanent removals (not re-listed, not from a suspect capture) with a cause and evidence accessions |
+| `filings.parquet` | 80427 | Form 25 / 15 and item-filtered 8-K filings, 2015→ |
 
-## Events (311 snapshots, 2017-08-28 → 2026-12-22)
+## Events (312 snapshots, 2017-08-28 → 2026-12-24)
 | event | count |
 |---|---|
-| DELISTED_FROM_MAP | 44488 |
+| DELISTED_FROM_MAP | 44494 |
 | EXCHANGE_CHANGED | 71 |
-| LISTED | 48547 |
-| NAME_CHANGED | 9319 |
-| SYMBOL_CHANGED | 3430 |
+| LISTED | 48556 |
+| NAME_CHANGED | 9326 |
+| SYMBOL_CHANGED | 3431 |
 
 ## What a "removal" is
-`events.parquet` has 44488 raw `DELISTED_FROM_MAP` rows. **49% of
+`events.parquet` has 44494 raw `DELISTED_FROM_MAP` rows. **49% of
 them re-appear later** (`relisted_at`) — the SEC file churns for housekeeping
 reasons. Steps that removed ≥1,500 tickers at once are partial or
 format-shifted captures and are flagged `suspect`: 2020-06-05, 2021-08-09.
-Of the removals that are neither re-listed nor suspect (14941),
+Of the removals that are neither re-listed nor suspect (14944),
 those whose CIK gained a *different* ticker within ±60 days **and** have no
 stronger filing evidence are two-step symbol changes or exchange transfers,
-not delistings (SYMBOL_CHANGED 1507, EXCHANGE_TRANSFER 256, SUCCESSION 201).
+not delistings (SYMBOL_CHANGED 1508, EXCHANGE_TRANSFER 256, SUCCESSION 202).
 They stay in `delistings.parquet` with that cause; the shares below are
-over the remaining 12977 true delistings. The raw rows stay in `events.parquet`; nothing is deleted.
+over the remaining 12978 true delistings. The raw rows stay in `events.parquet`; nothing is deleted.
 
 ## Delisting causes
 `UNKNOWN` means no qualifying filing was found on that CIK within
@@ -61,7 +61,7 @@ delisting; that share is inside `UNKNOWN`.
 | CBOE | 0 | 0 | 19 | 0 | 12 | 0 | 31 | 61% |
 | NAS | 0 | 1 | 0 | 0 | 0 | 0 | 1 | 100% |
 | NYSE | 35 | 4 | 1071 | 572 | 121 | 12 | 1815 | 93% |
-| Nasdaq | 111 | 11 | 1471 | 1231 | 218 | 38 | 3080 | 93% |
+| Nasdaq | 112 | 11 | 1471 | 1232 | 219 | 38 | 3083 | 93% |
 | OTC | 164 | 171 | 272 | 114 | 2786 | 16 | 3523 | 21% |
 | TXSE | 0 | 0 | 2 | 0 | 0 | 0 | 2 | 100% |
 
@@ -75,16 +75,16 @@ until a last-filing-date check is added.
 |---|---|
 | 15-12B | 2016 |
 | 15-12B/A | 32 |
-| 15-12G | 3927 |
+| 15-12G | 3932 |
 | 15-12G/A | 112 |
-| 15-15D | 2067 |
+| 15-15D | 2072 |
 | 15-15D/A | 34 |
 | 25 | 1278 |
-| 25-NSE | 10413 |
+| 25-NSE | 10414 |
 | 25-NSE/A | 147 |
 | 25/A | 15 |
-| 8-K | 57961 |
-| 8-K/A | 2350 |
+| 8-K | 57997 |
+| 8-K/A | 2351 |
 | CORRESP | 6 |
 | EX-99.1 | 11 |
 | EX-99.2 | 7 |
