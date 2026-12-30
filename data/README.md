@@ -1,6 +1,6 @@
 # Data
 
-Built 2026-12-29T04:24:34+00:00 by tirramind 0.1.0. Derived from SEC public
+Built 2026-12-30T02:59:37+00:00 by tirramind 0.1.0. Derived from SEC public
 filings only (sec.gov: `company_tickers.json`, `company_tickers_exchange.json`,
 EDGAR full-text search). Licence: CC-BY-4.0, attribution "derived from SEC
 public filings". Nothing here is investment advice.
@@ -10,18 +10,18 @@ Wayback Machine (roughly monthly); daily resolution starts 2026-09-06.
 
 | file | rows | what |
 |---|---|---|
-| `tickers_latest.parquet` | 10301 | current (cik, ticker, name, exchange) |
-| `events.parquet` | 105921 | every change between consecutive snapshots |
+| `tickers_latest.parquet` | 10304 | current (cik, ticker, name, exchange) |
+| `events.parquet` | 105927 | every change between consecutive snapshots |
 | `delistings.parquet` | 14968 | permanent removals (not re-listed, not from a suspect capture) with a cause and evidence accessions |
-| `filings.parquet` | 80465 | Form 25 / 15 and item-filtered 8-K filings, 2015→ |
+| `filings.parquet` | 80484 | Form 25 / 15 and item-filtered 8-K filings, 2015→ |
 
-## Events (313 snapshots, 2017-08-28 → 2026-12-29)
+## Events (314 snapshots, 2017-08-28 → 2026-12-30)
 | event | count |
 |---|---|
 | DELISTED_FROM_MAP | 44520 |
-| EXCHANGE_CHANGED | 71 |
-| LISTED | 48566 |
-| NAME_CHANGED | 9332 |
+| EXCHANGE_CHANGED | 72 |
+| LISTED | 48569 |
+| NAME_CHANGED | 9334 |
 | SYMBOL_CHANGED | 3432 |
 
 ## What a "removal" is
@@ -75,15 +75,15 @@ until a last-filing-date check is added.
 |---|---|
 | 15-12B | 2016 |
 | 15-12B/A | 32 |
-| 15-12G | 3936 |
+| 15-12G | 3937 |
 | 15-12G/A | 112 |
 | 15-15D | 2073 |
 | 15-15D/A | 34 |
 | 25 | 1280 |
-| 25-NSE | 10425 |
+| 25-NSE | 10433 |
 | 25-NSE/A | 147 |
 | 25/A | 15 |
-| 8-K | 58017 |
+| 8-K | 58027 |
 | 8-K/A | 2351 |
 | CORRESP | 6 |
 | EX-99.1 | 11 |

@@ -833,3 +833,5 @@
 {"captured_at": "2026-12-26T02:36:42+00:00", "digest": "7116d54f4de804e5", "error": null, "name": "nasdaq_dir", "path": null, "rows": 13266, "source": "live", "status": "unchanged"}
 {"captured_at": "2026-12-29T04:23:49+00:00", "digest": "7b0e02de57e56dd0", "error": null, "name": "tickers", "path": "tickers/2026-12-29_7b0e02de57e56dd0.csv.gz", "rows": 10301, "source": "live", "status": "new"}
 {"captured_at": "2026-12-29T04:23:49+00:00", "digest": "958427171e8c3486", "error": null, "name": "nasdaq_dir", "path": "nasdaq_dir/2026-12-29_958427171e8c3486.csv.gz", "rows": 13261, "source": "live", "status": "new"}
+{"captured_at": "2026-12-30T02:58:26+00:00", "digest": "45dcd67a39f85359", "error": null, "name": "tickers", "path": "tickers/2026-12-30_45dcd67a39f85359.csv.gz", "rows": 10304, "source": "live", "status": "new"}
+{"captured_at": "2026-12-30T02:58:27+00:00", "digest": "295b4425507a0279", "error": null, "name": "nasdaq_dir", "path": "nasdaq_dir/2026-12-30_295b4425507a0279.csv.gz", "rows": 13257, "source": "live", "status": "new"}
