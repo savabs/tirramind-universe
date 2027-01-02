@@ -1,6 +1,6 @@
 # Data
 
-Built 2027-01-01T03:11:14+00:00 by tirramind 0.1.0. Derived from SEC public
+Built 2027-01-02T02:54:40+00:00 by tirramind 0.1.0. Derived from SEC public
 filings only (sec.gov: `company_tickers.json`, `company_tickers_exchange.json`,
 EDGAR full-text search). Licence: CC-BY-4.0, attribution "derived from SEC
 public filings". Nothing here is investment advice.
